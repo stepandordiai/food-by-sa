@@ -1,0 +1,15 @@
+.footer {
+	position: sticky;
+	bottom: 0;
+	padding: 20px;
+	border-radius: 10px;
+	display: flex;
+	background: #000;
+	justify-content: space-between;
+}
+
+.footer__select {
+	border: 2px solid hsl(0, 0%, 90%);
+	padding: 5px;
+	border-radius: 5px;
+}

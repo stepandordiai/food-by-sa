@@ -1,0 +1,20 @@
+.spin-loading {
+	width: 16px;
+	aspect-ratio: 1/1;
+	border-radius: 50%;
+	background: conic-gradient(
+		var(--spin-bg-clr) 25%,
+		transparent 0 50%,
+		var(--spin-bg-clr) 0 75%,
+		transparent 0
+	);
+	animation: spin 1s infinite linear;
+	// TODO: learn this
+	mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 0);
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}

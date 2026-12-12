@@ -1,0 +1,85 @@
+.recipe {
+	width: 100%;
+	max-width: 900px;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.recipe__back-btn {
+	background: #fff;
+	padding: 10px;
+	border-radius: 10px;
+	display: grid;
+	place-items: center;
+	color: #000;
+}
+
+.recipe__img {
+	width: 100%;
+	aspect-ratio: 16/9;
+	border-radius: 16px;
+}
+
+.recipe__img-ph {
+	aspect-ratio: 16/9;
+	width: 100%;
+	display: grid;
+	place-items: center;
+	color: #000;
+	background: var(--secondary-clr);
+	border-radius: 16px;
+}
+
+.recipe__header {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.recipe__ingredients {
+	padding: 10px 10px 20px 10px;
+	background: var(--secondary-clr);
+	border-radius: 16px 16px 0 0;
+}
+
+.recipe__steps {
+	padding: 10px;
+	background: var(--primary-clr);
+	border-radius: 16px;
+	margin-top: -20px;
+}
+
+.recipe__expand-container {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: all 0.2s;
+
+	&--expanded {
+		grid-template-rows: 1fr;
+
+		.recipe__expand-btn {
+			svg {
+				transform: rotate(180deg);
+			}
+		}
+	}
+}
+
+.recipe__expand-btn {
+	background: #fff;
+	padding: 10px;
+	display: grid;
+	place-items: center;
+	border-radius: 12px;
+
+	svg {
+		transition: transform 0.2s;
+	}
+
+	&--expanded svg {
+		transform: rotate(180deg);
+	}
+}

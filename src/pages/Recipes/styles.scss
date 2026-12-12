@@ -1,0 +1,279 @@
+.recipes__card-img {
+	aspect-ratio: 16/9;
+	object-fit: cover;
+	object-position: center;
+	width: 100%;
+}
+
+.recipes__item-img-ph {
+	aspect-ratio: 16/9;
+	width: 100%;
+	display: grid;
+	place-items: center;
+	color: #000;
+	background: var(--secondary-clr);
+}
+
+.recipes__grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 10px;
+}
+
+.recipes__item {
+	background: #fff;
+	border-radius: 16px;
+	display: flex;
+	flex-direction: column;
+}
+
+.recipes__item-link {
+	position: relative;
+	display: block;
+	border-radius: 16px;
+	overflow: hidden;
+
+	&::before {
+		content: "Переглянути";
+		position: absolute;
+		color: #fff;
+		background: rgba(0, 0, 0, 0.5);
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		opacity: 0;
+		transition: opacity 0.2s;
+	}
+
+	&:hover::before,
+	&:focus-visible::before {
+		opacity: 1;
+	}
+}
+
+.recipes__details {
+	padding: 10px;
+}
+
+.recipes__actions {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 5px;
+	background: var(--primary-clr);
+	padding: 5px;
+	border-radius: 16px;
+	margin-top: auto;
+}
+
+.recipes__action-btn {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: #fff;
+	padding: 10px;
+	border-radius: 12px;
+	line-height: 1;
+}
+
+.clients__section {
+	background: #fff;
+	padding: 10px;
+	border-radius: 10px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 5px;
+}
+
+.clients-grid {
+	display: flex;
+	flex-direction: column;
+}
+
+.clients__client-card {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 5px;
+
+	&:not(:nth-child(1)) {
+		padding-top: 10px;
+	}
+
+	&:not(:nth-last-child(1)) {
+		padding-bottom: 10px;
+		border-bottom: 2px solid var(--bg-clr);
+	}
+}
+
+.clients__delete-modal {
+	position: fixed;
+	z-index: 3;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: min(calc(100% - 20px), 500px);
+	background: #fff;
+	border-radius: 10px;
+	padding: 1.5rem;
+	opacity: 0;
+	pointer-events: none;
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+
+	&--visible {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+
+.clients__form {
+	position: fixed;
+	z-index: 3;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: min(calc(100% - 20px), 500px);
+	background: #fff;
+	border-radius: 10px;
+	padding: 1.5rem;
+	opacity: 0;
+	pointer-events: none;
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+
+	&--visible {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+
+.clients__form-btn-container {
+	display: flex;
+	gap: 5px;
+	flex-wrap: wrap;
+	align-self: flex-end;
+}
+
+.clients__form-cancel-btn {
+	background: var(--secondary-clr);
+	color: #fff;
+	padding: 5px;
+	border-radius: 5px;
+}
+
+.clients__form-submit-btn {
+	background: var(--primary-clr);
+	padding: 5px;
+	border-radius: 5px;
+	color: #fff;
+}
+
+.clients__input {
+	padding: 5px;
+	border-radius: 5px;
+	width: 100%;
+	min-width: 100px;
+	outline: 2px solid hsl(0, 0%, 95%);
+	outline-offset: -2px;
+
+	&:focus {
+		outline: 2px solid hsl(0, 0%, 0%);
+	}
+}
+
+.curtain {
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.5);
+	opacity: 0;
+	pointer-events: none;
+
+	&--visible {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+
+.clients__label {
+	font-weight: 500;
+}
+
+.clients__details {
+	padding: 5px;
+	border-radius: 5px;
+	outline: 2px solid hsl(0, 0%, 95%);
+	outline-offset: -2px;
+	min-height: 34px;
+}
+
+.clients__btn-container {
+	align-self: flex-end;
+	display: flex;
+	gap: 5px;
+	flex-wrap: wrap;
+}
+
+.clients__edit-btn {
+	background: var(--orange-clr);
+	padding: 5px 10px;
+	border-radius: 5px;
+}
+
+.clients__delete-btn {
+	background: var(--red-clr);
+	padding: 5px 10px;
+	border-radius: 5px;
+	color: #fff;
+}
+
+@media screen and (width < 1200px) {
+	.recipes__grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+@media screen and (width < 900px) {
+	.recipes__grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media screen and (width < 600px) {
+	.recipes__grid {
+		grid-template-columns: repeat(1, 1fr);
+	}
+}
+
+.modal__form {
+	background: #fff;
+	// width: min(calc(100% - 20px), 1000px);
+	width: calc(100% - 20px);
+	max-width: 800px;
+	// TODO: learn this
+	height: max-content;
+	max-height: calc(100dvh - 20px);
+	overflow-y: auto;
+	padding: 10px;
+	border-radius: 20px;
+	margin: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.modal__form-close-btn {
+	background: var(--primary-clr);
+	padding: 10px;
+	display: grid;
+	place-items: center;
+	border-radius: 10px;
+	position: sticky;
+	top: 0;
+	margin-left: auto;
+}
