@@ -1,10 +1,14 @@
 .login-main {
+	padding: 20px;
+	border-radius: 16px;
+	overflow: auto;
+	height: calc(100svh - 20px);
+	background: hsl(0, 0%, 95%);
 	display: flex;
+	flex-direction: column;
 	justify-content: space-evenly;
 	align-items: center;
-	flex-direction: column;
 	gap: 10px;
-	height: calc(100svh - 40px);
 }
 
 .login__logo {
@@ -18,11 +22,12 @@
 	outline: 2px solid hsl(0, 0%, 95%);
 	outline-offset: -2px;
 	padding: 1.5rem;
-	border-radius: 10px;
+	border-radius: 16px;
 	width: min(100%, 500px);
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
+	background: var(--secondary-clr);
 }
 
 .login__form-heading {
@@ -39,22 +44,18 @@
 	}
 
 	input {
-		outline: 2px solid hsl(0, 0%, 95%);
+		outline: 2px solid var(--primary-clr);
 		outline-offset: -2px;
 		padding: 10px;
-		border-radius: 10px;
-
-		&:focus {
-			outline: 2px solid hsl(0, 0%, 0%);
-		}
+		border-radius: 12px;
 	}
 }
 
 .login-submit-btn {
-	background: hsl(0, 0%, 95%);
+	background: var(--primary-clr);
 	color: #000000;
-	padding: 0.5rem;
-	border-radius: 10px;
+	padding: 10px;
+	border-radius: 12px;
 
 	&:active {
 		background: hsl(0, 0%, 0%);
@@ -63,9 +64,9 @@
 }
 
 .underline-effect {
-	text-decoration: 2px underline hsl(0, 0%, 95%) !important;
+	text-decoration: 2px underline #000 !important;
 
 	&:hover {
-		text-decoration: 2px underline hsl(0, 0%, 0%) !important;
+		text-decoration: 2px underline transparent !important;
 	}
 }

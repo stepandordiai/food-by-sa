@@ -3,6 +3,7 @@ import { useState } from "react";
 import "./styles.scss";
 
 const Login = () => {
+	const [fullName, setFullName] = useState("");
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
 	const [authError, setAuthError] = useState("");
@@ -10,7 +11,6 @@ const Login = () => {
 	const [success, setSuccess] = useState("");
 	const [forgotPassword, setForgotPassword] = useState(false);
 	const [authMode, setAuthMode] = useState<"signin" | "signup">("signin");
-	const [name, setName] = useState("");
 
 	// TODO: LEARN THIS
 	const handleAuth = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -26,13 +26,15 @@ const Login = () => {
 				});
 
 				if (error) throw error;
-				setSuccess("Password reset email sent - please check your inbox.");
+				setSuccess(
+					"Лист для скидання пароля надіслано — перевірте свою поштову скриньку.",
+				);
 				setForgotPassword(false);
 				return;
 			}
 
-			if (authMode === "signup" && name.trim().split(/\s+/).length !== 2) {
-				setAuthError("Enter correct full name (example: John Doe)");
+			if (authMode === "signup" && fullName.trim().split(/\s+/).length !== 2) {
+				setAuthError("Введіть коректне повне ім’я (наприклад: Іван Петренко)");
 				return;
 			}
 
@@ -51,7 +53,7 @@ const Login = () => {
 				email,
 				password,
 				options: {
-					data: { full_name: name.trim() },
+					data: { full_name: fullName.trim() },
 					emailRedirectTo: `${window.location.origin}/login`,
 				},
 			});
@@ -62,7 +64,7 @@ const Login = () => {
 			setAuthMode("signin");
 
 			// Clear signup fields
-			setName("");
+			setFullName("");
 			setEmail("");
 			setPassword("");
 
@@ -81,35 +83,34 @@ const Login = () => {
 	return (
 		<main className="login-main">
 			<div className="login__logo">
-				<img src="/logo.svg" width={100} alt="" />
-				<h1 style={{ fontSize: "2rem" }}>Workshift</h1>
+				<h1 style={{ fontSize: "2rem" }}>Food by SA</h1>
 			</div>
 			{authError && <strong style={{ color: "red" }}>{authError}</strong>}
 			<form className="login-form" onSubmit={handleAuth}>
 				<p className="login__form-heading">
 					{forgotPassword
-						? "Reset password"
+						? "Відновлення пароля"
 						: authMode === "signup"
-							? "Sign up"
-							: "Sign in"}
+							? "Реєстрація"
+							: "Вхід"}
 				</p>
 				{success && <p style={{ color: "#0f0" }}>{success}</p>}
 				{authMode === "signup" && !forgotPassword && (
 					<div className="login-input-container">
 						<label className="auth-label" htmlFor="auth-name">
-							Full name
+							Ім'я та Прізвище
 						</label>
 						<input
 							id="auth-name"
 							type="text"
-							value={name}
-							onChange={(e) => setName(e.target.value)}
+							value={fullName}
+							onChange={(e) => setFullName(e.target.value)}
 							required
 						/>
 					</div>
 				)}
 				<div className="login-input-container">
-					<label htmlFor="auth-email">Email</label>
+					<label htmlFor="auth-email">Електронна пошта</label>
 					<input
 						id="auth-email"
 						onChange={(e) => setEmail(e.target.value)}
@@ -120,7 +121,7 @@ const Login = () => {
 				</div>
 				{!forgotPassword && (
 					<div className="login-input-container">
-						<label htmlFor="auth-password">Password</label>
+						<label htmlFor="auth-password">Пароль</label>
 						<input
 							id="auth-password"
 							onChange={(e) => setPassword(e.target.value)}
@@ -139,13 +140,13 @@ const Login = () => {
 					{/* TODO: learn this */}
 					{forgotPassword
 						? authLoading
-							? "Recovering..."
-							: "Recover password"
+							? "Відновлкння..."
+							: "Відновити пароль"
 						: authLoading
-							? "Wait..."
+							? "Зачекайте..."
 							: authMode === "signin"
-								? "Login"
-								: "Register"}
+								? "Увійти"
+								: "Зареєструватись"}
 				</button>
 				<div>
 					{authMode === "signin" && (
@@ -158,14 +159,14 @@ const Login = () => {
 								setSuccess("");
 							}}
 						>
-							{forgotPassword ? "Login" : "Forgot password?"}
+							{forgotPassword ? "Вхід" : "Забули пароль?"}
 						</button>
 					)}
 					{!forgotPassword && (
 						<div style={{ alignSelf: "flex-end" }}>
 							{authMode === "signin" ? (
 								<span>
-									No account?{" "}
+									Немаєте акаунта?{" "}
 									<button
 										type="button"
 										className="underline-effect"
@@ -175,12 +176,12 @@ const Login = () => {
 											setSuccess("");
 										}}
 									>
-										Sign up
+										Реєстрація
 									</button>
 								</span>
 							) : (
 								<span>
-									Have an account?{" "}
+									Вже створений акаунт?{" "}
 									<button
 										type="button"
 										className="underline-effect"
@@ -190,7 +191,7 @@ const Login = () => {
 											setSuccess("");
 										}}
 									>
-										Sign in
+										Вхід
 									</button>
 								</span>
 							)}
@@ -198,7 +199,7 @@ const Login = () => {
 					)}
 				</div>
 			</form>
-			<p className="login__author">
+			<p>
 				Created by{" "}
 				<a
 					className="underline-effect"
@@ -206,7 +207,7 @@ const Login = () => {
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					<span>heeeyooo studio</span>
+					heeeyooo studio
 				</a>
 			</p>
 		</main>
