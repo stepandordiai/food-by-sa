@@ -50,24 +50,39 @@ function App() {
 					<Route
 						path="/*"
 						element={
-							!session ? (
-								<Navigate to="/login" replace />
-							) : (
-								<div className="layout">
-									<div style={{ width: "100%" }}>
-										<Header />
-										<main className="main">
-											<Routes>
-												<Route path="/" element={<Home />} />
-												<Route path="/recipes" element={<Recipes />} />
-												<Route path="/favorites" element={<Favorites />} />
-												<Route path="/recipes/:id" element={<Recipe />} />
-												<Route path="/users/:id" element={<Profile />} />
-											</Routes>
-										</main>
-									</div>
+							<div className="layout">
+								<div style={{ width: "100%" }}>
+									<Header />
+									<main className="main">
+										<Routes>
+											<Route path="/" element={<Home />} />
+											<Route path="/recipes" element={<Recipes />} />
+											<Route path="/recipes/:id" element={<Recipe />} />
+											<Route
+												path="/favorites"
+												element={
+													session ? (
+														<Favorites />
+													) : (
+														<Navigate to="/login" replace />
+													)
+												}
+											/>
+											<Route
+												path="/users/:id"
+												element={
+													session ? (
+														<Profile />
+													) : (
+														<Navigate to="/login" replace />
+													)
+												}
+											/>
+											<Route path="*" element={<Navigate to="/" replace />} />
+										</Routes>
+									</main>
 								</div>
-							)
+							</div>
 						}
 					/>
 				</Routes>

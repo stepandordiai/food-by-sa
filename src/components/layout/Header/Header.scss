@@ -40,18 +40,27 @@
 }
 
 .header {
-	padding: 10px;
 	display: flex;
 	position: fixed;
 	z-index: 99;
 	bottom: 20px;
 	left: 50%;
 	transform: translateX(-50%);
+	width: max-content;
+	padding: 10px;
 	background: #000;
 	color: #fff;
 	border-radius: 16px;
-	width: max-content;
 	box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+	transition:
+		transform 0.3s,
+		opacity 0.3s;
+
+	// stays visible while something inside has focus
+	&--hidden:not(:has(:focus-visible)) {
+		transform: translate(-50%, calc(100% + 20px));
+		opacity: 0;
+	}
 }
 
 .header__logo {
@@ -152,10 +161,6 @@
 }
 
 @media screen and (width < 800px) {
-	.header {
-		display: flex;
-	}
-
 	.menu-btn {
 		display: flex;
 	}

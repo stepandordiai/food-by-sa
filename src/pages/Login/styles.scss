@@ -1,5 +1,5 @@
 .login-main {
-	padding: 20px;
+	padding: 10px;
 	border-radius: 16px;
 	overflow: auto;
 	height: calc(100svh - 20px);
@@ -21,7 +21,7 @@
 .login-form {
 	outline: 2px solid hsl(0, 0%, 95%);
 	outline-offset: -2px;
-	padding: 1.5rem;
+	padding: 20px;
 	border-radius: 16px;
 	width: min(100%, 500px);
 	display: flex;
